@@ -1,0 +1,10 @@
+{
+  "name": "32 хүний багийн шатар",
+  "short_name": "32 Chess",
+  "description": "32 хүртэл тоглогчтой онлайн багийн шатар",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#101827",
+  "theme_color": "#172338",
+  "orientation": "portrait"
+}

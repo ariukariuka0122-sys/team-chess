@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#172338"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="/manifest.webmanifest">
+<title>32 хүний багийн шатар</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div><h1>♟ 32 хүний багийн шатар</h1><p>Нэг самбар · 2 баг · 32 хүртэл тоглогч</p></div><span id="connection" class="pill">Холбогдож байна…</span></header>
+<main>
+<section class="panel setup">
+<h2>Тоглоомд нэгдэх</h2>
+<label>Өрөөний код<input id="room" value="CHESS32" maxlength="12"></label>
+<label>Таны нэр<input id="name" placeholder="Нэрээ бичнэ үү"></label>
+<label>Баг<select id="team"><option value="w">Цагаан баг</option><option value="b">Хар баг</option></select></label>
+<label>Удирдах дүрс<select id="piece">
+<option value="p">Хүү</option><option value="n">Морь</option><option value="b">Тэмээ</option><option value="r">Тэрэг</option><option value="q">Бэрс</option><option value="k">Ноён</option>
+</select></label>
+<label class="check"><input type="checkbox" id="captain"> Би багийн ахлагч (ноён)</label>
+<button id="join">Тоглоомд нэгдэх</button>
+<p class="muted">Нэг багт нэг дүрсийг нэг хүн удирдана. Давхар эзэнтэй дүрс сонгох боломжгүй.</p>
+</section>
+<section class="game">
+<div class="teams">
+<div class="team white"><h3>Цагаан баг</h3><div id="whitePlayers">Одоогоор тоглогчгүй</div></div>
+<div class="team black"><h3>Хар баг</h3><div id="blackPlayers">Одоогоор тоглогчгүй</div></div>
+</div>
+<div class="boardwrap"><div id="turn" class="turn">Өрөөнд нэгдэнэ үү</div><div id="board" class="board" aria-label="Шатрын самбар"></div></div>
+<div class="controls panel">
+<h2>Ахлагчийн зөвшөөрөл</h2>
+<p id="approvalText">Ахлагч ээлжийн багийн нүүх дүрсийг сонгоно.</p>
+<div class="pieceButtons">
+<button data-piece="p">♟ Хүү</button><button data-piece="n">♞ Морь</button><button data-piece="b">♝ Тэмээ</button><button data-piece="r">♜ Тэрэг</button><button data-piece="q">♛ Бэрс</button><button data-piece="k">♚ Ноён</button>
+</div>
+<p id="status" class="muted">Нэвтэрсний дараа тоглолтын төлөв харагдана.</p>
+</div>
+</section>
+<section class="panel history"><h2>Нүүдлийн түүх</h2><ol id="moves"></ol></section>
+</main>
+<footer>Компьютер хүнгүй дүрсийг 500 Elo орчим түвшний энгийн сонголтоор удирдана. Ахлагчийн зөвшөөрөлгүйгээр нүүдэл хийхгүй.</footer>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script><script src="/socket.io/socket.io.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script src="app.js"></script>
+</body></html>

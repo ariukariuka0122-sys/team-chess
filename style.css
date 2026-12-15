@@ -1,0 +1,22 @@
+*{box-sizing:border-box}body{margin:0;background:#101827;color:#eef2f7;font:16px system-ui, sans-serif}header{padding:18px max(16px,calc((100% - 1180px)/2));display:flex;justify-content:space-between;align-items:center;background:#172338;border-bottom:1px solid #314057}h1{margin:0;font-size:clamp(21px,4vw,30px)}header p,.muted,footer{color:#aab8ca}header p{margin:5px 0 0}.pill{background:#263b56;padding:7px 12px;border-radius:30px;font-size:13px}main{max-width:1180px;margin:22px auto;padding:0 16px;display:grid;grid-template-columns:280px minmax(300px,1fr) 230px;gap:18px;align-items:start}.panel,.team{background:#1a273b;border:1px solid #34445c;border-radius:14px;padding:16px}.setup label{display:block;margin:12px 0;color:#cbd5e1;font-size:14px}.setup input:not([type=checkbox]),select{width:100%;padding:10px;margin-top:5px;border:1px solid #475a75;border-radius:8px;background:#101a2a;color:white}.check{display:flex!important;gap:8px;align-items:center}.check input{width:18px;height:18px}button{border:0;border-radius:8px;background:#2563eb;color:white;padding:10px 13px;font-weight:650;cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}#join{width:100%;margin-top:8px}.game{min-width:0}.teams{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.team{padding:12px}.team h3{margin:0 0 8px}.team.white{border-color:#e2e8f0}.team.black{border-color:#64748b}.player{font-size:13px;padding:3px 0;color:#cbd5e1}.boardwrap{max-width:650px;margin:auto}.turn{text-align:center;padding:10px;font-weight:700}.board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border:5px solid #34445c;border-radius:5px;overflow:hidden}.square{position:relative;display:grid;place-items:center;aspect-ratio:1;font-family:"Segoe UI Symbol",serif;font-size:clamp(24px,5vw,52px);cursor:pointer;user-select:none}.light{background:#f0d9b5;color:#161616}.dark{background:#b58863;color:#161616}.square.selected{outline:4px solid #facc15;outline-offset:-4px}.square.target:after{content:"";position:absolute;width:24%;height:24%;border-radius:50%;background:#16653499}.square.capture:after{content:"";position:absolute;inset:3px;border:5px solid #16653499;border-radius:50%}.coord{position:absolute;font:10px system-ui;color:#222;left:3px;top:2px}.controls{margin:14px auto;max-width:650px}.controls h2,.panel h2{font-size:18px;margin:0 0 10px}.pieceButtons{display:flex;flex-wrap:wrap;gap:7px}.pieceButtons button{background:#334a68}.pieceButtons button.active{background:#0f766e}.history ol{padding-left:22px;max-height:430px;overflow:auto;color:#cbd5e1;font-size:13px}footer{max-width:1180px;margin:18px auto;padding:0 16px 24px;font-size:13px}@media(max-width:900px){main{grid-template-columns:1fr}.setup{order:0}.game{order:1}.history{order:2}.setup{max-width:none}.history ol{max-height:180px}}
+/* Mobile-first touch refinements */
+html{min-height:100%;-webkit-text-size-adjust:100%;touch-action:pan-y}
+body{padding-bottom:env(safe-area-inset-bottom);overscroll-behavior-y:contain}
+button,.square,select,input{touch-action:manipulation}
+button{min-height:42px}
+.square{-webkit-tap-highlight-color:transparent}
+@media(max-width:600px){
+ header{padding:12px 14px;gap:8px;align-items:flex-start}
+ header p{font-size:12px}
+ main{margin:12px auto;padding:0 10px;gap:12px}
+ .setup,.controls,.history{padding:13px}
+ .teams{gap:7px}
+ .team{padding:9px}
+ .team h3{font-size:14px}
+ .board{border-width:3px}
+ .square{font-size:clamp(27px,10vw,48px)}
+ .coord{font-size:8px}
+ .pieceButtons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .pieceButtons button{padding:9px 5px;font-size:13px}
+ footer{padding:0 12px 18px}
+}
